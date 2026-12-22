@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 84" role="img" aria-labelledby="t">
+  <title id="t">Write your purpose in the message box with your background</title>
+  <style>
+    @media (prefers-reduced-motion: reduce) { .move { display: none } }
+  </style>
+  <rect width="900" height="84" fill="#161b22"/>
+  <rect width="5" height="84" fill="#8fb0d9"/>
+  <text x="32" y="47" textLength="836" lengthAdjust="spacingAndGlyphs" fill="#dbe6f4" style="font:600 29px 'Segoe UI',system-ui,-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif">Write your purpose in the message box with your background</text>
+  <rect x="32" y="60" width="836" height="2" fill="#364354"/>
+  <!-- A thin line is drawn slowly under the sentence -->
+  <rect class="move" x="32" y="60" width="0" height="2" fill="#8fb0d9">
+    <animate attributeName="width" dur="8s" repeatCount="indefinite" values="0;836;836" keyTimes="0;0.5;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="1;1;0" keyTimes="0;0.85;1"/>
+  </rect>
+</svg>

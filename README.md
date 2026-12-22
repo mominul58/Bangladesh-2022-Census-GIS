@@ -9,11 +9,16 @@ Boundary maps and data tables from the Bangladesh Population and Housing Census 
 
 ## Get the files
 
-- The (.zip) file includes a GeoPackage (.gpkg) file.
-- Please open with QGIS. Then export the feature as an Esri Shapefile to use in ArcGIS Pro or ArcMap
-- If you want a direct Esri shapefile to be used in ArcGIS Pro or ArcMap, you can download it from here.
-- (Write your purpose in the message box with your background)
-- link: https://drive.google.com/drive/folders/1N1Wxl6SxhOl_p98GiT827tLoKuhwReNj?usp=sharing
+**GeoPackage.** The (.zip) file includes a GeoPackage (.gpkg) file. Please open with QGIS. Then export the feature as an Esri Shapefile to use in ArcGIS Pro or ArcMap.
+
+**Esri Shapefile.** If you want a direct Esri shapefile to be used in ArcGIS Pro or ArcMap, you can download it from here: [Google Drive folder](https://drive.google.com/drive/folders/1N1Wxl6SxhOl_p98GiT827tLoKuhwReNj?usp=sharing)
+
+<a href="https://drive.google.com/drive/folders/1N1Wxl6SxhOl_p98GiT827tLoKuhwReNj?usp=sharing">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/purpose-note-dark.svg">
+    <img src="docs/images/purpose-note-light.svg" width="100%" alt="Write your purpose in the message box with your background">
+  </picture>
+</a>
 
 ## Files in this repository
 
