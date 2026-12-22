@@ -87,18 +87,6 @@ plot(districts["TOTAL_POP"])
   <img src="docs/images/census-levels-light.png" alt="Diagram of census area levels, from division and district down to enumeration area.">
 </picture>
 
-## Folders
-
-```
-*.zip                 GeoPackage boundary layers
-Tables/               Excel and CSV census tables
-docs/
-  data-notes.md       field meanings and data details
-  images/             pictures used on this page
-scripts/
-  make_maps.py        draws the maps on this page
-```
-
 ## Source
 
 Census data: Bangladesh Bureau of Statistics (BBS), Population and Housing Census 2022. Please credit BBS when you use it.
