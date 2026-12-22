@@ -16,7 +16,7 @@ import pandas as pd
 from matplotlib.patches import FancyBboxPatch, Patch
 
 ROOT = Path(__file__).resolve().parents[1]
-DISTRICT_TABLES = ROOT / "bangladesh_bbs_population-and-housing-census-dataset_2022_admin-02.xlsx"
+DISTRICT_TABLES = ROOT / "Tables" / "bangladesh_bbs_population-and-housing-census-dataset_2022_admin-02.xlsx"
 OUT = ROOT / "docs" / "images"
 AREA_CRS = 9680  # WGS 84 / TM 90 NE, metres
 
@@ -24,10 +24,10 @@ plt.rcParams["font.family"] = ["Carlito", "Calibri", "Liberation Sans", "DejaVu 
 
 THEMES = {
     "light": dict(bg="#ffffff", ink="#191919", muted="#666666", land="#efefef", line="#c2c2c2",
-                  accent="#257de0", accent2="#f47230", box="#e8f1fd", off="#f3f3f3",
+                  accent="#257de0", accent2="#f47230", box="#e8f1fd",
                   ramp=["#cce3fd", "#84b9f3", "#338ced", "#1b64be", "#0e3d7e"]),
     "dark": dict(bg="#0d1117", ink="#efefef", muted="#9c9c9c", land="#262b33", line="#4a515c",
-                 accent="#338ced", accent2="#e76624", box="#12294a", off="#1b2027",
+                 accent="#338ced", accent2="#e76624", box="#12294a",
                  ramp=["#0e3d7e", "#1b64be", "#338ced", "#84b9f3", "#cce3fd"]),
 }
 
@@ -105,30 +105,30 @@ def hierarchy(theme):
     ax.set_ylim(0, 52)
     ax.set_axis_off()
 
-    def box(x, y, w, title, note, on):
+    def box(x, y, w, title, note):
         ax.add_patch(FancyBboxPatch((x, y), w, 13, boxstyle="round,pad=0,rounding_size=2",
-                                    fc=t["box"] if on else t["off"], ec=t["accent"] if on else t["line"], lw=2))
+                                    fc=t["box"], ec=t["accent"], lw=2))
         ax.text(x + w / 2, y + 8.2, title, ha="center", va="center", fontsize=22, weight="bold", color=t["ink"])
         ax.text(x + w / 2, y + 3.8, note, ha="center", va="center", fontsize=16, color=t["muted"])
 
     def arrow(a, b):
         ax.annotate("", b, a, arrowprops=dict(arrowstyle="-|>", color=t["muted"], lw=2, mutation_scale=20))
 
-    top = [("Division", "8 areas", True), ("District", "64 areas", True), ("Upazila", "incomplete file", False),
-           ("Union", "incomplete file", False)]
-    for i, (a, b, on) in enumerate(top):
-        box(4 + i * 40, 33, 32, a, b, on)
+    top = [("Division", "division.zip"), ("District", "district.zip"), ("Upazila", "upazila.zip"),
+           ("Union", "union.zip")]
+    for i, (a, b) in enumerate(top):
+        box(4 + i * 40, 33, 32, a, b)
         if i:
             arrow((4 + i * 40 - 8, 39.5), (4 + i * 40, 39.5))
-    low = [("Municipality", "328 areas", True), ("City corporation", "12 areas", True),
-           ("Mauza and village", "incomplete files", False), ("Enumeration area", "incomplete file", False)]
-    for i, (a, b, on) in enumerate(low):
-        box(4 + i * 40, 7, 32, a, b, on)
+    low = [("Municipality", "municipality.zip"), ("City corporation", "citycorporation.zip"),
+           ("Mauza and village", "mauza.zip, village.zip"), ("Enumeration area", "enumerationarea.zip")]
+    for i, (a, b) in enumerate(low):
+        box(4 + i * 40, 7, 32, a, b)
     arrow((60, 33), (60, 20))
     arrow((54, 33), (30, 20))
     arrow((140, 33), (108, 20))
     arrow((116, 13.5), (124, 13.5))
-    save(fig, "area-levels", theme)
+    save(fig, "census-levels", theme)
 
 
 def main():

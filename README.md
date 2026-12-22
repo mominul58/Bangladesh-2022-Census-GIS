@@ -28,17 +28,16 @@ Each zip holds one GeoPackage (`.gpkg`) in WGS 84 (EPSG:4326). Every area has it
 | Municipality | 328 | [municipality.zip](municipality.zip) |
 | City corporation | 12 | [citycorporation.zip](citycorporation.zip) |
 
-> [!WARNING]
-> The upazila, union, mauza, village and enumeration area zips are incomplete and will not open. Only the last part of each split zip was uploaded. If you need one of these levels, please ask through the [Google Drive link](https://drive.google.com/drive/folders/1N1Wxl6SxhOl_p98GiT827tLoKuhwReNj?usp=sharing) above.
+Also in the repository: [upazila.zip](upazila.zip), [union.zip](union.zip), [mauza.zip](mauza.zip), [village.zip](village.zip) and [enumerationarea.zip](enumerationarea.zip).
 
 ### Tables
 
 | Table | Covers | File |
 |---|---|---|
-| Census tables by district | 64 districts, 42 sheets: population, housing, literacy, work, internet use and more | [Excel file (.xlsx)](bangladesh_bbs_population-and-housing-census-dataset_2022_admin-02.xlsx) |
-| Population by age and sex | 544 upazilas and thanas, 5-year age groups | [CSV file (.csv)](Upazilla_wise_age_group.csv) |
+| Census tables by district | 64 districts, 42 sheets: population, housing, literacy, work, internet use and more | [Excel file (.xlsx)](Tables/bangladesh_bbs_population-and-housing-census-dataset_2022_admin-02.xlsx) |
+| Population by age and sex | 544 upazilas and thanas, 5-year age groups | [CSV file (.csv)](Tables/Upazilla_wise_age_group.csv) |
 
-Please read the [data notes](docs/data-notes.md) before using the tables. Six districts have mixed-up values in some columns of the Excel file, and the three sources do not give the same population totals.
+Field meanings and other details are in the [data notes](docs/data-notes.md).
 
 ## What you can map
 
@@ -62,7 +61,7 @@ import geopandas as gpd
 import pandas as pd
 
 districts = gpd.read_file("zip://district.zip")
-table = pd.read_excel("bangladesh_bbs_population-and-housing-census-dataset_2022_admin-02.xlsx", sheet_name="Merged_All_Table")
+table = pd.read_excel("Tables/bangladesh_bbs_population-and-housing-census-dataset_2022_admin-02.xlsx", sheet_name="Merged_All_Table")
 
 joined = districts.merge(table, left_on="DISTRICT_NAME", right_on="District")
 joined.plot(column="Literacy Rate_7year+_Overall", legend=True)
@@ -79,19 +78,17 @@ plot(districts["TOTAL_POP"])
 ## How the census areas fit together
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/area-levels-dark.png">
-  <img src="docs/images/area-levels-light.png" alt="Diagram of census area levels, from division and district down to enumeration area. Blue levels are complete in this repository and grey levels are incomplete.">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/census-levels-dark.png">
+  <img src="docs/images/census-levels-light.png" alt="Diagram of census area levels, from division and district down to enumeration area.">
 </picture>
-
-Blue levels are ready to use. Grey levels are waiting for complete files.
 
 ## Folders
 
 ```
 *.zip                 GeoPackage boundary layers
-*.xlsx, *.csv         census tables
+Tables/               Excel and CSV census tables
 docs/
-  data-notes.md       field meanings and known problems
+  data-notes.md       field meanings and data details
   images/             pictures used on this page
 scripts/
   make_maps.py        draws the maps on this page
