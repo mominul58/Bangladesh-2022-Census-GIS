@@ -16,8 +16,7 @@ import pandas as pd
 from matplotlib.patches import FancyBboxPatch, Patch
 
 ROOT = Path(__file__).resolve().parents[1]
-BOUNDARIES = ROOT / "data" / "boundaries"
-TABLES = ROOT / "data" / "tables"
+DISTRICT_TABLES = ROOT / "bangladesh_bbs_population-and-housing-census-dataset_2022_admin-02.xlsx"
 OUT = ROOT / "docs" / "images"
 AREA_CRS = 9680  # WGS 84 / TM 90 NE, metres
 
@@ -34,7 +33,7 @@ THEMES = {
 
 
 def load(name):
-    return gpd.read_file(f"zip://{BOUNDARIES / f'{name}.zip'}").to_crs(AREA_CRS)
+    return gpd.read_file(f"zip://{ROOT / f'{name}.zip'}").to_crs(AREA_CRS)
 
 
 def panel(ax, title, subtitle, t):
@@ -138,7 +137,7 @@ def main():
     dist = d["district"]
     dist["density"] = dist["TOTAL_POP"] / (dist.area / 1e6)
     # Columns whose district rows were checked. See docs/data-notes.md for the ones to avoid.
-    table = pd.read_excel(TABLES / "district_census_tables.xlsx", sheet_name="Merged_All_Table").set_index("District")
+    table = pd.read_excel(DISTRICT_TABLES, sheet_name="Merged_All_Table").set_index("District")
     dist["literacy"] = dist["DISTRICT_NAME"].map(table["Literacy Rate_7year+_Overall"])
     dist["internet"] = dist["DISTRICT_NAME"].map(table["%_Inernet_Total_5year+"])
     assert dist[["density", "literacy", "internet"]].notna().all().all()

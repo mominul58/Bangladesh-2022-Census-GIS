@@ -36,7 +36,7 @@ These zips are the last part of a split zip. The earlier parts (`.z01`, `.z02` a
 
 ## Mixed-up districts in the Excel file
 
-In `district_census_tables.xlsx`, some values sit next to the wrong district for **Cumilla, Cox's Bazar, Chapainababganj, Joypurhat, Naogaon and Natore**. For example, Cumilla shows the population of Cox's Bazar.
+In `bangladesh_bbs_population-and-housing-census-dataset_2022_admin-02.xlsx`, some values sit next to the wrong district for **Cumilla, Cox's Bazar, Chapainababganj, Joypurhat, Naogaon and Natore**. For example, Cumilla shows the population of Cox's Bazar.
 
 This affects:
 
@@ -52,16 +52,7 @@ The other 408 value columns of `Merged_All_Table` match their own sheets for all
 | File | Total population |
 |---|---|
 | Boundary layers (division and district) | 165,498,422 |
-| `district_census_tables.xlsx` | 165,158,616 |
-| `upazila_population_by_age_sex.csv` | 165,650,475 |
+| `bangladesh_bbs_population-and-housing-census-dataset_2022_admin-02.xlsx` | 165,158,616 |
+| `Upazilla_wise_age_group.csv` | 165,650,475 |
 
 The first two are close in most districts once the mixed-up rows above are allowed for. The CSV differs much more by district. For Dhaka it gives 18.1 million, against 14.7 million in the other two. Do not mix counts from different files in one calculation.
-
-## File name changes
-
-| Old name | New name |
-|---|---|
-| `division.zip`, `district.zip`, `municipality.zip`, `citycorporation.zip` | same names, in `data/boundaries/` |
-| `upazila.zip`, `union.zip`, `mauza.zip`, `village.zip`, `enumerationarea.zip` | same names, in `data/boundaries/incomplete/` |
-| `Upazilla_wise_age_group.csv` | `data/tables/upazila_population_by_age_sex.csv` |
-| `bangladesh_bbs_population-and-housing-census-dataset_2022_admin-02.xlsx` | `data/tables/district_census_tables.xlsx` |
